@@ -1,3 +1,4 @@
+using FeatureFlagService.Api.Security;
 using FeatureFlagService.Infrastructure.Persistence;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
@@ -9,6 +10,8 @@ namespace FeatureFlagService.IntegrationTests.Fixtures;
 
 public sealed class ApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
 {
+    public const string AdminApiKey = "test-admin-key";
+
     private readonly PostgreSqlFixture _postgresFixture = new();
 
     protected override void ConfigureWebHost(IWebHostBuilder builder)
@@ -20,6 +23,8 @@ public sealed class ApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
 
             services.AddDbContext<FeatureFlagDbContext>(options =>
                 options.UseNpgsql(_postgresFixture.ConnectionString));
+
+            services.Configure<AdminApiKeyOptions>(options => options.Value = AdminApiKey);
         });
     }
 

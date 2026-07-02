@@ -1,4 +1,5 @@
 using FeatureFlagService.Api.Contracts;
+using FeatureFlagService.Api.Security;
 using FeatureFlagService.Core.Interfaces;
 using FeatureFlagService.Core.Models;
 
@@ -11,7 +12,8 @@ public static class ApplicationEndpoints
         app.MapPost("/applications", CreateApplicationAsync)
            .WithName("CreateApplication")
            .WithTags("Applications")
-           .AllowAnonymous();
+           .AllowAnonymous()
+           .AddEndpointFilter<AdminApiKeyEndpointFilter>();
 
         return app;
     }

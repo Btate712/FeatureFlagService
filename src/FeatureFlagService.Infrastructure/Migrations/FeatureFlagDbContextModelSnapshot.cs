@@ -22,6 +22,53 @@ namespace FeatureFlagService.Infrastructure.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("FeatureFlagService.Core.Models.Application", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Applications");
+                });
+
+            modelBuilder.Entity("FeatureFlagService.Core.Models.ApplicationKey", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("ApplicationId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("HashedKey")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ApplicationId")
+                        .IsUnique();
+
+                    b.HasIndex("HashedKey")
+                        .IsUnique();
+
+                    b.ToTable("ApplicationKeys");
+                });
+
             modelBuilder.Entity("FeatureFlagService.Core.Models.FeatureFlag", b =>
                 {
                     b.Property<Guid>("Id")
@@ -42,6 +89,21 @@ namespace FeatureFlagService.Infrastructure.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("FeatureFlags");
+                });
+
+            modelBuilder.Entity("FeatureFlagService.Core.Models.ApplicationKey", b =>
+                {
+                    b.HasOne("FeatureFlagService.Core.Models.Application", null)
+                        .WithOne("Key")
+                        .HasForeignKey("FeatureFlagService.Core.Models.ApplicationKey", "ApplicationId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("FeatureFlagService.Core.Models.Application", b =>
+                {
+                    b.Navigation("Key")
+                        .IsRequired();
                 });
 #pragma warning restore 612, 618
         }

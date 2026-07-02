@@ -25,7 +25,13 @@ public sealed class ApplicationEndpointTests : IClassFixture<ApiFactory>
     {
         CreateApplicationRequest request = new CreateApplicationRequest { Name = "Integration Test App" };
 
-        HttpResponseMessage response = await _client.PostAsJsonAsync("/applications", request);
+        HttpRequestMessage httpRequest = new HttpRequestMessage(HttpMethod.Post, "/applications")
+        {
+            Content = JsonContent.Create(request),
+        };
+        httpRequest.Headers.Add("X-Admin-Api-Key", ApiFactory.AdminApiKey);
+
+        HttpResponseMessage response = await _client.SendAsync(httpRequest);
 
         Assert.Equal(HttpStatusCode.Created, response.StatusCode);
         Assert.NotNull(response.Headers.Location);
@@ -50,8 +56,40 @@ public sealed class ApplicationEndpointTests : IClassFixture<ApiFactory>
     {
         CreateApplicationRequest request = new CreateApplicationRequest { Name = string.Empty };
 
-        HttpResponseMessage response = await _client.PostAsJsonAsync("/applications", request);
+        HttpRequestMessage httpRequest = new HttpRequestMessage(HttpMethod.Post, "/applications")
+        {
+            Content = JsonContent.Create(request),
+        };
+        httpRequest.Headers.Add("X-Admin-Api-Key", ApiFactory.AdminApiKey);
+
+        HttpResponseMessage response = await _client.SendAsync(httpRequest);
 
         Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+    }
+
+    [Fact]
+    public async Task CreateApplication_WithMissingAdminApiKey_Returns401()
+    {
+        CreateApplicationRequest request = new CreateApplicationRequest { Name = "Integration Test App" };
+
+        HttpResponseMessage response = await _client.PostAsJsonAsync("/applications", request);
+
+        Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
+    }
+
+    [Fact]
+    public async Task CreateApplication_WithIncorrectAdminApiKey_Returns401()
+    {
+        CreateApplicationRequest request = new CreateApplicationRequest { Name = "Integration Test App" };
+
+        HttpRequestMessage httpRequest = new HttpRequestMessage(HttpMethod.Post, "/applications")
+        {
+            Content = JsonContent.Create(request),
+        };
+        httpRequest.Headers.Add("X-Admin-Api-Key", "wrong-key");
+
+        HttpResponseMessage response = await _client.SendAsync(httpRequest);
+
+        Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
     }
 }

@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/FeatureFlagService.Api/FeatureFlagService.Api.csproj" />
+    <Project Path="src/FeatureFlagService.Core/FeatureFlagService.Core.csproj" />
+    <Project Path="src/FeatureFlagService.Infrastructure/FeatureFlagService.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/FeatureFlagService.IntegrationTests/FeatureFlagService.IntegrationTests.csproj" />
+    <Project Path="tests/FeatureFlagService.UnitTests/FeatureFlagService.UnitTests.csproj" />
+  </Folder>
+</Solution>

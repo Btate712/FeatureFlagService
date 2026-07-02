@@ -20,6 +20,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\FeatureFlagService.Core\FeatureFlagService.Core.csproj" />
+    <ProjectReference Include="..\..\src\FeatureFlagService.Api\FeatureFlagService.Api.csproj" />
   </ItemGroup>
 
 </Project>

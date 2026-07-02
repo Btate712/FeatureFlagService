@@ -21,6 +21,7 @@ public static class InfrastructureServiceExtensions
             options.UseNpgsql(connectionString));
 
         services.AddScoped<IFeatureFlagRepository, FeatureFlagRepository>();
+        services.AddScoped<IApplicationRepository, ApplicationRepository>();
 
         return services;
     }

@@ -9,6 +9,8 @@ public sealed class FeatureFlagDbContext : DbContext
         : base(options) { }
 
     public DbSet<FeatureFlag> FeatureFlags => Set<FeatureFlag>();
+    public DbSet<Application> Applications => Set<Application>();
+    public DbSet<ApplicationKey> ApplicationKeys => Set<ApplicationKey>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
